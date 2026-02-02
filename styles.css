@@ -1,0 +1,532 @@
+/* Military Registration System - Professional Fatigue Theme */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Military Color Palette */
+    --camo-dark: #2d3a2e;
+    --camo-olive: #4a5d4a;
+    --camo-tan: #9c8b6e;
+    --camo-sand: #d4c4a8;
+    --military-green: #3d4f3d;
+    --army-black: #1a1a1a;
+    --field-tan: #c9b896;
+    --gold-accent: #d4af37;
+    --steel-gray: #6b7280;
+    --warning-red: #8b0000;
+}
+
+body {
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    background: var(--army-black);
+    color: var(--army-black);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Realistic Camo Background */
+.camo-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: 
+        radial-gradient(ellipse 200px 150px at 20% 30%, var(--camo-olive) 40%, transparent 50%),
+        radial-gradient(ellipse 180px 120px at 60% 70%, var(--camo-tan) 40%, transparent 50%),
+        radial-gradient(ellipse 150px 200px at 80% 20%, var(--military-green) 40%, transparent 50%),
+        radial-gradient(ellipse 220px 180px at 30% 80%, var(--camo-dark) 40%, transparent 50%),
+        radial-gradient(ellipse 160px 140px at 90% 60%, var(--camo-sand) 40%, transparent 50%),
+        radial-gradient(ellipse 190px 160px at 10% 50%, var(--camo-olive) 40%, transparent 50%),
+        radial-gradient(ellipse 170px 130px at 50% 40%, var(--military-green) 40%, transparent 50%),
+        radial-gradient(ellipse 140px 170px at 70% 90%, var(--camo-tan) 40%, transparent 50%);
+    background-color: var(--camo-dark);
+    background-size: 100% 100%;
+    opacity: 0.4;
+}
+
+.camo-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    opacity: 0.3;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Form Header - Military Style */
+.form-header {
+    background: linear-gradient(135deg, var(--field-tan) 0%, var(--camo-sand) 100%);
+    border: 4px solid var(--military-green);
+    border-radius: 2px;
+    padding: 30px;
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: 120px 1fr 150px;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 
+        0 4px 6px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+    position: relative;
+}
+
+.form-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+    );
+    pointer-events: none;
+}
+
+/* Header Badge */
+.header-badge {
+    background: var(--military-green);
+    border: 3px solid var(--gold-accent);
+    border-radius: 50%;
+    width: 110px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        0 4px 8px rgba(0,0,0,0.5),
+        inset 0 2px 4px rgba(255,255,255,0.1);
+}
+
+.badge-inner {
+    text-align: center;
+}
+
+.badge-star {
+    font-size: 36px;
+    color: var(--gold-accent);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    font-weight: bold;
+}
+
+.badge-text {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold-accent);
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* Header Content */
+.header-content {
+    text-align: center;
+}
+
+.form-number {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--army-black);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.main-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--army-black);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    line-height: 1.3;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.institution {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--military-green);
+    margin-top: 8px;
+    letter-spacing: 2px;
+}
+
+/* ID Photo Box */
+.id-photo-box {
+    width: 140px;
+    height: 140px;
+    border: 3px solid var(--army-black);
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.photo-label {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-align: center;
+    padding: 10px;
+}
+
+.photo-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    color: var(--steel-gray);
+    font-weight: bold;
+}
+
+.photo-instruction {
+    font-size: 10px;
+    color: var(--steel-gray);
+    margin-top: 5px;
+}
+
+#photoPreview {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Registration Form */
+.registration-form {
+    background: linear-gradient(to bottom, #faf8f3, #f5f1e8);
+    border: 4px solid var(--military-green);
+    padding: 40px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+
+/* Form Sections */
+.form-section {
+    margin-bottom: 35px;
+}
+
+.section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--army-black);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+/* Form Rows */
+.form-row {
+    margin-bottom: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.field-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--army-black);
+    min-width: 200px;
+    padding-top: 10px;
+}
+
+/* Input Fields */
+.input-field {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    padding: 10px 12px;
+    border: 2px solid var(--steel-gray);
+    background: white;
+    color: var(--army-black);
+    border-radius: 2px;
+    transition: all 0.2s;
+    flex: 1;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--military-green);
+    box-shadow: 0 0 0 3px rgba(61, 79, 61, 0.1);
+}
+
+.input-field.full {
+    width: 100%;
+}
+
+.input-field.small {
+    max-width: 120px;
+}
+
+.input-field.tiny {
+    max-width: 70px;
+}
+
+/* Name Inputs */
+.name-inputs {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.contact-inputs {
+    display: flex;
+    gap: 15px;
+    flex: 1;
+}
+
+.dual-input {
+    display: flex;
+    gap: 15px;
+    flex: 1;
+}
+
+/* Checkbox Group */
+.checkbox-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    flex: 1;
+    padding-top: 8px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+}
+
+.checkbox-label input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--military-green);
+}
+
+/* File Input */
+.file-input {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    padding: 8px;
+    border: 2px solid var(--steel-gray);
+    background: white;
+    cursor: pointer;
+    flex: 1;
+}
+
+.attachment-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--army-black);
+    padding-right: 15px;
+}
+
+/* Certification Section */
+.certification-section {
+    background: #f9f7f3;
+    border: 3px solid var(--military-green);
+    padding: 30px;
+    margin-top: 30px;
+}
+
+.certification-text {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--army-black);
+    text-align: center;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+.signature-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Signature Box */
+.signature-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#signatureCanvas {
+    border: 2px solid var(--army-black);
+    background: white;
+    cursor: crosshair;
+    touch-action: none;
+    max-width: 100%;
+}
+
+.signature-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--army-black);
+    margin-top: 5px;
+}
+
+/* Buttons */
+.btn-submit {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 18px 50px;
+    background: linear-gradient(135deg, var(--military-green), var(--camo-olive));
+    color: white;
+    border: 3px solid var(--gold-accent);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 0 auto;
+    transition: all 0.3s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+    background: linear-gradient(135deg, var(--camo-olive), var(--military-green));
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    padding: 8px 16px;
+    background: var(--warning-red);
+    color: white;
+    border: 2px solid var(--army-black);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #a00000;
+}
+
+.submit-section {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.submit-message {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 4px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    display: none;
+}
+
+.submit-message.success {
+    background: #d4edda;
+    border: 2px solid #28a745;
+    color: #155724;
+    display: block;
+}
+
+.submit-message.error {
+    background: #f8d7da;
+    border: 2px solid #dc3545;
+    color: #721c24;
+    display: block;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .form-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .header-badge {
+        margin: 0 auto;
+    }
+    
+    .id-photo-box {
+        margin: 0 auto;
+    }
+    
+    .main-title {
+        font-size: 22px;
+    }
+    
+    .registration-form {
+        padding: 25px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .field-label {
+        min-width: auto;
+        padding-top: 0;
+    }
+    
+    .name-inputs,
+    .contact-inputs,
+    .dual-input {
+        flex-direction: column;
+    }
+    
+    .input-field.small,
+    .input-field.tiny {
+        max-width: 100%;
+    }
+    
+    #signatureCanvas {
+        width: 100%;
+        height: 120px;
+    }
+}

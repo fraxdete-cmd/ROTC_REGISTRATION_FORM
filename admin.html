@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - 11RCDG Registration System</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="camo-background"></div>
+    
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="badge-large">
+                    <div class="badge-star">★</div>
+                    <div class="badge-text">11RCDG</div>
+                </div>
+                <h1>ADMIN PORTAL</h1>
+                <p class="subtitle">SMCTI Tagum College</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="adminEmail">Email Address</label>
+                    <input type="email" id="adminEmail" required class="input-field">
+                </div>
+                
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" required class="input-field">
+                </div>
+                
+                <button type="submit" class="btn-login">
+                    <span>ACCESS ADMIN PORTAL</span>
+                    <span class="btn-icon">►</span>
+                </button>
+                
+                <div id="loginError" class="error-message"></div>
+            </form>
+            
+            <div class="login-footer">
+                <p>Authorized Personnel Only</p>
+                <p class="warning">⚠ Unauthorized access is prohibited</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="dashboard" style="display: none;">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="badge-small">
+                    <div class="badge-star">★</div>
+                    <div class="badge-text">11RCDG</div>
+                </div>
+                <div class="header-info">
+                    <h1>ADMIN DASHBOARD</h1>
+                    <p>11RCDG Registration Management System</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="admin-email" id="currentAdminEmail"></span>
+                <button id="logoutBtn" class="btn-logout">LOGOUT</button>
+            </div>
+        </header>
+        
+        <!-- Statistics Cards -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalRegistrations">0</div>
+                    <div class="stat-label">Total Registrations</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="pendingCount">0</div>
+                    <div class="stat-label">Pending Review</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="approvedCount">0</div>
+                    <div class="stat-label">Approved</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="todayCount">0</div>
+                    <div class="stat-label">Today</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Filters and Search -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by name, rank, or email..." class="search-input">
+                <button id="searchBtn" class="btn-search">🔍</button>
+            </div>
+            
+            <div class="filter-group">
+                <label>Status Filter:</label>
+                <select id="statusFilter" class="filter-select">
+                    <option value="all">All</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+            
+            <button id="refreshBtn" class="btn-refresh">🔄 Refresh</button>
+            <button id="exportBtn" class="btn-export">📥 Export CSV</button>
+        </div>
+        
+        <!-- Registrations Table -->
+        <div class="table-container">
+            <table class="registrations-table">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Name & Rank</th>
+                        <th>Contact</th>
+                        <th>Military Service</th>
+                        <th>Submitted</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="registrationsTableBody">
+                    <tr class="loading-row">
+                        <td colspan="7">Loading registrations...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>REGISTRATION DETAILS</h2>
+                <button class="modal-close" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Details will be populated here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-approve" id="approveBtn">✓ APPROVE</button>
+                <button class="btn-reject" id="rejectBtn">✕ REJECT</button>
+                <button class="btn-delete" id="deleteBtn">🗑 DELETE</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+</html>

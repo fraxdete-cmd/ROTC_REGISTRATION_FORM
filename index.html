@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11RCDG Retired Personnel Data Sheet - SMCTI Tagum College</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="camo-background"></div>
+    
+    <div class="container">
+        <header class="form-header">
+            <div class="header-badge">
+                <div class="badge-inner">
+                    <div class="badge-star">★</div>
+                    <div class="badge-text">11RCDG</div>
+                </div>
+            </div>
+            <div class="header-content">
+                <div class="form-number">Form Nr 01- RPDS</div>
+                <h1 class="main-title">11RCDG RETIRED PERSONNEL<br>DATA SHEET FORM</h1>
+                <div class="institution">SMCTI TAGUM COLLEGE</div>
+            </div>
+            <div class="id-photo-box">
+                <label for="photoUpload" class="photo-label">
+                    <span class="photo-text">1 x 1 ID Pic</span>
+                    <span class="photo-instruction">Click to upload</span>
+                </label>
+                <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                <img id="photoPreview" style="display: none; width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </header>
+
+        <form id="registrationForm" class="registration-form">
+            <!-- Section A: Personal Data -->
+            <section class="form-section">
+                <h2 class="section-title">A) PERSONAL DATA:</h2>
+                
+                <div class="form-row">
+                    <label class="field-label">1) NAME</label>
+                    <div class="name-inputs">
+                        <input type="text" name="retRank" placeholder="(Ret Rank)" required class="input-field small">
+                        <input type="text" name="familyName" placeholder="(Family Name)" required class="input-field">
+                        <input type="text" name="firstName" placeholder="(First Name)" required class="input-field">
+                        <input type="text" name="middleInitial" placeholder="(MI)" required class="input-field tiny">
+                        <input type="text" name="afpsnBrSvc" placeholder="(AFPSN & Br Svc)" required class="input-field">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="field-label" for="dateOfBirth">2) DATE OF BIRTH</label>
+                    <input type="date" id="dateOfBirth" name="dateOfBirth" required class="input-field">
+                </div>
+
+                <div class="form-row">
+                    <label class="field-label">3) STATUS:</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="radio" name="status" value="Married" required>
+                            <span>(Married)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="radio" name="status" value="Widow/Widower" required>
+                            <span>(Widow/Widower)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="radio" name="status" value="Separated" required>
+                            <span>(Separated)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="radio" name="status" value="Single" required>
+                            <span>(Single)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="field-label" for="spouseName">4) NAME OF SPOUSE:</label>
+                    <input type="text" id="spouseName" name="spouseName" class="input-field full">
+                </div>
+
+                <div class="form-row">
+                    <label class="field-label" for="homeAddress">5) PERMANENT HOME ADDRESS</label>
+                    <input type="text" id="homeAddress" name="homeAddress" required class="input-field full">
+                </div>
+
+                <div class="form-row">
+                    <label class="field-label">6) CONTACT NUMBERS:</label>
+                    <div class="contact-inputs">
+                        <input type="tel" name="cellPhone" placeholder="Cell Phone Nr" required class="input-field">
+                        <input type="email" name="email" placeholder="E-Mail Add" required class="input-field">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section B: Military Service Records -->
+            <section class="form-section">
+                <h2 class="section-title">B) MILITARY SERVICE RECORDS:</h2>
+
+                <div class="form-row">
+                    <label class="field-label">1) DATE ENTERED MIL SVC:</label>
+                    <div class="dual-input">
+                        <input type="date" name="dateEnteredMil" required class="input-field">
+                        <input type="text" name="milLocation" placeholder="Location:" required class="input-field">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="field-label">2) DATE ASSIGNED:</label>
+                    <div class="dual-input">
+                        <input type="text" name="rcduHdu" placeholder="11RCDU/HDU" required class="input-field">
+                        <input type="text" name="rcdg" placeholder="11RCDG:" required class="input-field">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="field-label">3) LAST UNIT ASSIGNMENT (Retired)</label>
+                    <input type="text" name="lastUnitAssignment" required class="input-field full">
+                </div>
+
+                <div class="form-row">
+                    <label class="field-label" for="unitLocation">LOCATION:</label>
+                    <input type="text" id="unitLocation" name="unitLocation" required class="input-field full">
+                </div>
+
+                <div class="form-row">
+                    <label class="field-label" for="retirementDate">4) DATE OF RETIREMENT & AUTHORITY</label>
+                    <input type="date" id="retirementDate" name="retirementDate" required class="input-field full">
+                </div>
+            </section>
+
+            <!-- Certification Section -->
+            <section class="certification-section">
+                <p class="certification-text">
+                    I HEREBY CERTIFY THAT THE FOREGOING ENTRIES ARE TRUE AND CORRECT TO THE BEST OF MY KNOWLEDGE AND BELIEF.
+                </p>
+
+                <div class="signature-area">
+                    <div class="form-row">
+                        <label class="field-label" for="dateOfAdmission">Date of Admission:</label>
+                        <input type="date" id="dateOfAdmission" name="dateOfAdmission" required class="input-field">
+                    </div>
+
+                    <div class="form-row">
+                        <label class="field-label">Attachment:</label>
+                        <span class="attachment-text">Retirement Order</span>
+                        <input type="file" id="retirementOrder" name="retirementOrder" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="file-input">
+                    </div>
+
+                    <div class="signature-box">
+                        <canvas id="signatureCanvas" width="400" height="150"></canvas>
+                        <button type="button" id="clearSignature" class="btn-secondary">Clear Signature</button>
+                        <div class="signature-label">(Signature)</div>
+                    </div>
+
+                    <div class="form-row">
+                        <label class="field-label" for="signatureDate">Date:</label>
+                        <input type="date" id="signatureDate" name="signatureDate" required class="input-field">
+                    </div>
+                </div>
+            </section>
+
+            <div class="submit-section">
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <span class="btn-text">SUBMIT REGISTRATION</span>
+                    <span class="btn-icon">▶</span>
+                </button>
+                <div id="submitMessage" class="submit-message"></div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
